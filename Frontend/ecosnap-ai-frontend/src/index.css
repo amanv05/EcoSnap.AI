@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-bricolage: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+}
+
+@keyframes borderMove {
+  0% {
+    border-image-source: repeating-linear-gradient(
+      90deg,
+      #166534 0,
+      #166534 10px,
+      transparent 10px,
+      transparent 20px
+    );
+  }
+  100% {
+    border-image-source: repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 10px,
+      #166534 10px,
+      #166534 20px
+    );
+  }
+}
+
+.animate-borderMove {
+  border-width: 2px;
+  border-style: dashed;
+  border-image-slice: 1;
+  border-image-source: repeating-linear-gradient(
+    90deg,
+    #166534 0,
+    #166534 10px,
+    transparent 10px,
+    transparent 20px
+  );
+  animation: borderMove 2s linear infinite;
+  border-radius: 0.75rem;
+}
