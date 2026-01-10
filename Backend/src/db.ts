@@ -1,9 +1,30 @@
-import mongoose from "mongoose"
+import mongoose from "mongoose";
 
-export const DBConnect = async() => {
-    try {
-    await mongoose.connect(process.env.DB_URL as string);
-    } catch (e) {
-        console.error("error while connecting database");
-    }
+const MONGO_URI = process.env.MONGO_URI as string;
+
+if (!MONGO_URI) {
+  throw new Error("MONGO_URI not defined");
 }
+
+let cached = (global as any).mongoose;
+
+if (!cached) {
+  cached = (global as any).mongoose = { conn: null, promise: null };
+}
+
+export const DBConnect = async () => {
+  if (cached.conn) {
+    return cached.conn;
+  }
+
+  if (!cached.promise) {
+    cached.promise = mongoose
+      .connect(MONGO_URI, {
+        bufferCommands: false, // 🔥 IMPORTANT
+      })
+      .then((mongoose) => mongoose);
+  }
+
+  cached.conn = await cached.promise;
+  return cached.conn;
+};
