@@ -17,11 +17,9 @@ app.use(cors({
   credentials: true,
 }));
 
-const PORT = process.env.PORT;
-
 app.use("/api/v1/image", analyzeRouter);
 
+app.get("/api/health", (req, res) => {
+  res.json({ status: "OK" });
+});
 
-app.listen(process.env.PORT, () => {
-  console.log("server started");
-})
