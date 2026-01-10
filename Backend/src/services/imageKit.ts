@@ -1,5 +1,4 @@
 import ImageKit from "imagekit";
-import fs from "fs";
 
 const imagekit = new ImageKit({
   publicKey: process.env.IMAGEKIT_PUBLIC_KEY as string,
@@ -7,15 +6,13 @@ const imagekit = new ImageKit({
   urlEndpoint: process.env.IMAGEKIT_URL_ENDPOINT as string,
 });
 
-export const uploadOnImagekit = async (localFilePath: string) => {
+export const uploadOnImagekit = async (fileBuffer: Buffer, fileName: string) => {
   try {
-    if (!localFilePath) return null;
-
-    const fileBuffer = fs.readFileSync(localFilePath);
+    if (!fileBuffer) return null;
 
     const uploaded = await imagekit.upload({
-      file: fileBuffer,
-      fileName: Date.now() + "_ecoSnap.jpg",
+      file: fileBuffer,         
+      fileName,                
       folder: "/ecosnap_uploads",
     });
 
@@ -23,7 +20,5 @@ export const uploadOnImagekit = async (localFilePath: string) => {
   } catch (error) {
     console.error("Error while uploading image:", error);
     return null;
-  } finally {
-    fs.unlinkSync(localFilePath);
   }
 };

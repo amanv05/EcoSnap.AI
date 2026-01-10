@@ -1,4 +1,3 @@
-import fs from "fs";
 import { type Request, type Response } from "express";
 import classifyImage from "../services/classifyImage.js";
 import tipsGenerate from "../services/tipService.js";
@@ -7,15 +6,19 @@ import { uploadOnImagekit } from "../services/imageKit.js";
 
 const analyzeImage = async (req: Request, res: Response) => {
   try {
-    const localFile = req.file?.path;
+    const file = req.file;
 
-    if (!localFile) {
+    if (!file) {
       return res.status(400).json({ message: "Image not provided" });
     }
 
-    const imageUrl = await uploadOnImagekit(localFile);
+    const imageUrl = await uploadOnImagekit(
+      file.buffer,
+      `${Date.now()}-${file.originalname}`
+    );
+
     if (!imageUrl) {
-      return res.status(500).json({ message: "Error uploading image to ImageKit" });
+      return res.status(500).json({ message: "Error uploading image" });
     }
 
     const objectName = await classifyImage(imageUrl);
@@ -38,14 +41,9 @@ const analyzeImage = async (req: Request, res: Response) => {
     });
 
     return res.status(201).json({ analyzedData });
-  } catch (e) {
-    console.error("Error while analyzing image:", e);
-    if (req.file?.path) {
-      try {
-        fs.unlinkSync(req.file.path);
-      } catch {}
-    }
-    res.status(500).json({ message: "Internal server error" });
+  } catch (error) {
+    console.error("Error while analyzing image:", error);
+    return res.status(500).json({ message: "Internal server error" });
   }
 };
 
