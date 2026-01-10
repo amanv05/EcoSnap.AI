@@ -90,7 +90,7 @@ const EcoSnap = () => {
           <ResultBox data={result} />
         </div>
       )}
-    </div>
+      </div>
   );
 };
 

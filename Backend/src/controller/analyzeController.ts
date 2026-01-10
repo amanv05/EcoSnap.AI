@@ -13,7 +13,6 @@ const analyzeImage = async (req: Request, res: Response) => {
       return res.status(400).json({ message: "Image not provided" });
     }
 
-
     const imageUrl = await uploadOnImagekit(localFile);
     if (!imageUrl) {
       return res.status(500).json({ message: "Error uploading image to ImageKit" });
@@ -24,12 +23,10 @@ const analyzeImage = async (req: Request, res: Response) => {
       return res.status(400).json({ message: "Error classifying image" });
     }
 
-
     const result = await tipsGenerate(objectName);
     if (!result) {
       return res.status(400).json({ message: "Error generating tips" });
     }
-
 
     const analyzedData = await analyzeModel.create({
       category: result.category,
