@@ -1,8 +1,8 @@
 import mongoose from "mongoose";
 
-const MONGO_URL = process.env.MONGO_URL as string;
+const MONGO_URI = process.env.MONGO_URI as string;
 
-if (!MONGO_URL) {
+if (!MONGO_URI) {
   throw new Error("MONGO_URI not defined");
 }
 
@@ -18,11 +18,10 @@ export const DBConnect = async () => {
   }
 
   if (!cached.promise) {
-    cached.promise = mongoose
-      .connect(MONGO_URL, {
-        bufferCommands: false, // 🔥 IMPORTANT
-      })
-      .then((mongoose) => mongoose);
+    cached.promise = mongoose.connect(MONGO_URI, {
+      bufferCommands: false,
+      serverSelectionTimeoutMS: 5000,
+    });
   }
 
   cached.conn = await cached.promise;
