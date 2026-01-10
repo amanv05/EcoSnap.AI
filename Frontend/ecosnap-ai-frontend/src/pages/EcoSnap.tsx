@@ -6,7 +6,6 @@ import Suggestions from "../components/Suggestions";
 import ResultBox from "../components/ResultBox";
 import UploadButton from "../components/UploadButton";
 import bgImage from "../assets/gradii-1920x1080 (1).png";
-import { BACKEND_URL } from "../utils/constants";
 
 const EcoSnap = () => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -27,7 +26,7 @@ const EcoSnap = () => {
       const formData = new FormData();
       formData.append("image", selectedFile);
 
-      const response = await axios.post(`${BACKEND_URL}/api/v1/image/analyze`, formData, {
+      const response = await axios.post(`${import.meta.env.VITE_API_URL}/api/v1/image/analyze`, formData, {
         headers: { "Content-Type": "multipart/form-data" },
       });
 
