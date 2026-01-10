@@ -13,7 +13,7 @@ DBConnect();
 const app = express();
 app.use(express.json());
 app.use(cors({
-  origin: "http://localhost:5173",
+  origin: process.env.FRONTEND_URL,
   credentials: true,
 }));
 
@@ -21,6 +21,7 @@ const PORT = process.env.PORT;
 
 app.use("/api/v1/image", analyzeRouter);
 
-app.listen(PORT, () => {
-    console.log(`Server is running on port ${PORT}`);
+
+app.listen(process.env.PORT, () => {
+  console.log("server started");
 })
