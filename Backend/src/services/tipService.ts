@@ -1,7 +1,6 @@
 import { GoogleGenAI, Type } from "@google/genai";
-const GEMINI_API = process.env.GEMINI_API;
 
-const ai = new GoogleGenAI({ apiKey: GEMINI_API as string });
+const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API as string });
 
 interface RecyclingData {
   category: string;

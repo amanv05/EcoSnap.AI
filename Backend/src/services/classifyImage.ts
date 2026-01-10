@@ -1,6 +1,4 @@
 import axios from "axios";
-import dotenv from "dotenv";
-dotenv.config();
 const HUGGING_FACE_API = process.env.HUGGING_FACE_API as string;
 
 const classifyImage = async (imageUrl: string) => {
