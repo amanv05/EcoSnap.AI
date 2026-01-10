@@ -1,10 +1,10 @@
 import express from "express";
 import cors from "cors";
-import { DBConnect } from "./db.js";
+import { connectDB } from "./db.js";
 const FRONTEND_URL = process.env.FRONTEND_URL;
 import analyzeRouter from "./routes/analyze.js";
 
-DBConnect()
+connectDB()
   .then(() => console.log("MongoDB connected"))
   .catch(err => console.error("MongoDB connection error:", err));
 
