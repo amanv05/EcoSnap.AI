@@ -7,13 +7,11 @@ import { DBConnect } from "./db.js";
 const FRONTEND_URL = process.env.FRONTEND_URL;
 import analyzeRouter from "./routes/analyze.js";
 
-
-
-DBConnect();
+DBConnect
 const app = express();
 app.use(express.json());
 app.use(cors({
-  origin: process.env.FRONTEND_URL,
+  origin: process.env.FRONTEND_URL || "*",
   credentials: true,
 }));
 
@@ -23,3 +21,4 @@ app.get("/api/health", (req, res) => {
   res.json({ status: "OK" });
 });
 
+export default app
